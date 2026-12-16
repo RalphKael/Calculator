@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kalkulator Catatan</title>
+<style>
+:root{--bg:#0F2433;--card:#173A52;--tx:#F7F4EE;--mut:#A7B0BA;--acc:#E6D5B8;--ok:#5FD3A8;--bad:#F28B82;--warn:#E8B85A}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--tx);font:15px/1.4 system-ui,sans-serif}
+button,input{font:inherit}
+button{cursor:pointer}
+input{color:var(--tx)}
+code{background:#ffffff14;padding:1px 5px;border-radius:4px}
+.btn{background:var(--card);color:var(--tx);border:0;border-radius:8px;padding:8px 12px}
+.pri{background:var(--acc);color:var(--bg);font-weight:600}
+.login{position:fixed;inset:0;display:grid;place-items:center;background:var(--bg);z-index:5}
+.login form{background:var(--card);padding:28px;border-radius:14px;display:flex;flex-direction:column;gap:12px;width:300px}
+.login h2{margin:0 0 4px}
+.login input{background:var(--bg);border:0;border-radius:8px;padding:12px;font-size:18px}
+#lerr{color:var(--bad);min-height:20px;font-size:13px}
+#app{height:100%;display:flex;flex-direction:column}
+header{display:flex;align-items:center;gap:10px;padding:12px 20px;width:100%;max-width:1100px;margin:0 auto}
+header h1{font-size:18px;margin:0;flex:1}
+#status{font-size:12px;color:var(--mut)}
+#search{background:var(--card);border:0;border-radius:8px;padding:8px 12px;width:190px}
+.wrap{flex:1;min-height:0;display:grid;grid-template-columns:1fr 320px;gap:16px;width:100%;max-width:1100px;margin:0 auto;padding:0 20px 16px}
+main{display:flex;flex-direction:column;min-height:0}
+#list{flex:1;overflow-y:auto;padding-right:6px}
+.day{color:var(--mut);font-size:12px;margin:14px 0 6px;text-align:center}
+.row{background:var(--card);border-radius:10px;padding:10px 14px;margin-bottom:8px}
+.row.pending{opacity:.65}
+.main{display:flex;align-items:baseline;gap:10px}
+.eq{flex:1;font-family:ui-monospace,Consolas,monospace;word-break:break-word}
+.eq b{color:var(--acc)}
+.res{font-family:ui-monospace,Consolas,monospace;font-size:18px;color:var(--ok);cursor:pointer;white-space:nowrap}
+.del{background:none;border:0;color:var(--mut);opacity:.4}
+.row:hover .del{opacity:1}
+.ket{width:100%;margin-top:4px;background:transparent;border:0;border-bottom:1px dashed #ffffff25;color:var(--mut);padding:3px 0}
+.ket:focus{outline:0;border-bottom-color:var(--acc);color:var(--tx)}
+.compose{background:var(--card);border-radius:12px;padding:12px;margin-top:8px}
+#inp{width:100%;background:var(--bg);border:2px solid transparent;border-radius:8px;padding:12px;font:18px ui-monospace,Consolas,monospace}
+#inp:focus{outline:0;border-color:var(--acc)}
+#prev{min-height:22px;margin-top:6px;color:var(--ok);font-family:ui-monospace,Consolas,monospace}
+#err{color:var(--bad);min-height:18px;font-size:13px}
+.hint{color:var(--mut);font-size:12px;margin-top:4px}
+aside{background:var(--card);border-radius:12px;padding:14px;overflow-y:auto}
+aside h3{margin:0 0 8px;font-size:14px;color:var(--mut)}
+.var{padding:8px 0;border-bottom:1px solid #ffffff15}
+.var .top{display:flex;justify-content:space-between;cursor:pointer}
+.nm{color:var(--acc);font-family:ui-monospace,Consolas,monospace;font-weight:700}
+.vl{font-family:ui-monospace,Consolas,monospace}
+.empty{color:var(--mut);text-align:center;padding:24px 8px}
+#vbtn{display:none}
+@media(max-width:820px){
+  .wrap{grid-template-columns:1fr}
+  aside{display:none}
+  aside.open{display:block;max-height:40vh}
+  #vbtn{display:inline-block}
+  #search{width:120px}
+}
+</style>
+</head>
+<body>
+<div id="login" class="login">
+  <form id="lform">
+    <h2>Kalkulator Catatan</h2>
+    <input id="pin" type="password" inputmode="numeric" autocomplete="current-password" placeholder="PIN">
+    <button class="btn pri">Masuk</button>
+    <div id="lerr"></div>
+  </form>
+</div>
+
+<div id="app" hidden>
+  <header>
+    <h1>Kalkulator Catatan</h1>
+    <span id="status"></span>
+    <input id="search" placeholder="Cari…">
+    <button id="vbtn" class="btn">Variabel</button>
+    <button id="lock" class="btn">Kunci</button>
+  </header>
+  <div class="wrap">
+    <main>
+      <div id="list"></div>
+      <form class="compose" id="cform" autocomplete="off">
+        <input id="inp" placeholder="Contoh: W = 5 x 9.81" spellcheck="false">
+        <div id="prev"></div>
+        <div id="err"></div>
+        <div class="hint">Enter = simpan · ↑ ↓ = ulang rumus sebelumnya · ans = hasil terakhir</div>
+      </form>
+    </main>
+    <aside id="side">
+      <h3>VARIABEL</h3>
+      <div id="vars"></div>
+    </aside>
+  </div>
+</div>
+<script src="config.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
